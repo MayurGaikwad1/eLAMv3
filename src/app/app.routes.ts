@@ -3,15 +3,18 @@ import { LoginComponent } from './pages/login.component';
 import { DashboardComponent } from './pages/dashboard.component';
 import { PlaceholderComponent } from './pages/placeholder.component';
 import { LayoutComponent } from './components/layout.component';
+import { authGuard, loginGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent,
+    canActivate: [loginGuard],
   },
   {
     path: '',
     component: LayoutComponent,
+    canActivate: [authGuard],
     children: [
       {
         path: 'dashboard',
