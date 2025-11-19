@@ -164,4 +164,13 @@ export class SidebarComponent {
   logout(): void {
     this.authService.logout();
   }
+
+  toggleRoleDropdown(): void {
+    this.showRoleDropdown = !this.showRoleDropdown;
+  }
+
+  switchRole(role: 'requester' | 'manager' | 'app-owner' | 'admin'): void {
+    this.authService.switchRole(role);
+    this.showRoleDropdown = false;
+  }
 }
