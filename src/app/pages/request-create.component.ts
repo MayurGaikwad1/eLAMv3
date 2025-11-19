@@ -121,7 +121,7 @@ interface AppSelection {
                 </button>
               </div>
 
-              <div *ngFor="let app of applicationsArray.controls; let i = index" [formGroup]="app" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div *ngFor="let app of applicationsArray.controls; let i = index" [formGroup]="getApplicationFormGroup(i)" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
                 <div class="flex items-start justify-between mb-4">
                   <h3 class="font-semibold text-gray-900">Application {{ i + 1 }}</h3>
                   <button
