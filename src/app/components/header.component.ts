@@ -13,7 +13,7 @@ import { filter } from 'rxjs/operators';
     <div class="fixed top-0 left-64 right-0 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-40">
       <!-- Page Title and Breadcrumb -->
       <div>
-        <h2 class="text-lg font-semibold text-gray-900">{{ pageTitle }}</h2>
+        <h2 class="text-lg font-semibold text-gray-900">{{ getPageTitle() }}</h2>
       </div>
 
       <!-- Right Section -->
