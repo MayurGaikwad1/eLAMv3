@@ -40,15 +40,46 @@ import { filter } from 'rxjs/operators';
     </div>
   `,
 })
-export class HeaderComponent {
-  pageTitle = 'Dashboard';
+export class HeaderComponent implements OnInit {
+  currentUrl = '';
   unreadCount = 0;
 
   constructor(
     public authService: AuthService,
     private mockDataService: MockDataService,
+    private router: Router,
   ) {
     this.calculateUnreadCount();
+  }
+
+  ngOnInit(): void {
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((event: any) => {
+        this.currentUrl = event.url || '';
+      });
+  }
+
+  getPageTitle(): string {
+    const titleMap: Record<string, string> = {
+      '/dashboard': 'Dashboard',
+      '/request/create': 'Create Access Request',
+      '/requests': 'My Requests',
+      '/approvals': 'Approvals Queue',
+      '/notifications': 'Notifications',
+      '/admin/applications': 'Application Registry',
+      '/admin/rules': 'Exception Rules',
+      '/admin/audit': 'Audit Logs',
+      '/admin/reminders': 'Reminder & Revocation Monitor',
+    };
+
+    for (const [path, title] of Object.entries(titleMap)) {
+      if (this.currentUrl.includes(path)) {
+        return title;
+      }
+    }
+
+    return 'Dashboard';
   }
 
   calculateUnreadCount(): void {
