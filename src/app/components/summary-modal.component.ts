@@ -86,10 +86,10 @@ import { EntriesPipe } from '../pipes/entries.pipe';
             </div>
 
             <div *ngIf="showSubtickets" class="mt-4 space-y-3">
-              <div *ngFor="let entry of requestData.applications | entries; let idx = index" class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+              <div *ngFor="let app of requestData.applications; let idx = index" class="p-4 bg-blue-50 rounded-lg border border-blue-200">
                 <p class="font-semibold text-blue-900">Subticket {{ idx + 1 }}</p>
-                <p class="text-sm text-blue-800 mt-2">Application: {{ entry[1].app }}</p>
-                <p class="text-sm text-blue-800">Role: {{ entry[1].role }}</p>
+                <p class="text-sm text-blue-800 mt-2">Application: {{ app.app }}</p>
+                <p class="text-sm text-blue-800">Role: {{ app.role }}</p>
                 <div class="mt-3 space-y-2">
                   <p class="text-xs text-blue-700">
                     <span class="font-semibold">Status:</span> Will be created in "Pending Manager Approval" state
