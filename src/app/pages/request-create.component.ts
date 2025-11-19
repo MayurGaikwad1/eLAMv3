@@ -236,6 +236,10 @@ export class RequestCreateComponent implements OnInit {
     return this.requestForm.get('applications') as FormArray;
   }
 
+  getApplicationFormGroup(index: number): FormGroup {
+    return this.applicationsArray.at(index) as FormGroup;
+  }
+
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
