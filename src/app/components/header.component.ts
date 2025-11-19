@@ -40,7 +40,6 @@ import { MockDataService } from '../services/mock-data.service';
   `,
 })
 export class HeaderComponent implements OnInit {
-  currentUrl = '';
   unreadCount = 0;
 
   constructor(
@@ -52,14 +51,12 @@ export class HeaderComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe((event: any) => {
-        this.currentUrl = event.url || '';
-      });
+    // Component initialized
   }
 
   getPageTitle(): string {
+    const path = typeof window !== 'undefined' ? window.location.pathname : '';
+
     const titleMap: Record<string, string> = {
       '/dashboard': 'Dashboard',
       '/request/create': 'Create Access Request',
@@ -72,8 +69,8 @@ export class HeaderComponent implements OnInit {
       '/admin/reminders': 'Reminder & Revocation Monitor',
     };
 
-    for (const [path, title] of Object.entries(titleMap)) {
-      if (this.currentUrl.includes(path)) {
+    for (const [routePath, title] of Object.entries(titleMap)) {
+      if (path.includes(routePath)) {
         return title;
       }
     }
