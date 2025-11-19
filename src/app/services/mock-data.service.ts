@@ -15,28 +15,28 @@ import {
 })
 export class MockDataService {
   private users: Record<string, User> = {
-    EMP-001: {
+    'EMP-001': {
       id: 'EMP-001',
       name: 'John Smith',
       email: 'john.smith@company.com',
       role: 'requester',
       department: 'Engineering',
     },
-    EMP-002: {
+    'EMP-002': {
       id: 'EMP-002',
       name: 'Sarah Johnson',
       email: 'sarah.johnson@company.com',
       role: 'manager',
       department: 'Engineering',
     },
-    EMP-003: {
+    'EMP-003': {
       id: 'EMP-003',
       name: 'Mike Chen',
       email: 'mike.chen@company.com',
       role: 'app-owner',
       department: 'Platform',
     },
-    EMP-004: {
+    'EMP-004': {
       id: 'EMP-004',
       name: 'Lisa Anderson',
       email: 'lisa.anderson@company.com',
