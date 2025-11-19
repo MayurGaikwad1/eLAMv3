@@ -23,8 +23,7 @@ export const routes: Routes = [
       },
       {
         path: 'request/create',
-        component: PlaceholderComponent,
-        data: { title: 'Create Access Request' },
+        component: RequestCreateComponent,
       },
       {
         path: 'request/:id',
