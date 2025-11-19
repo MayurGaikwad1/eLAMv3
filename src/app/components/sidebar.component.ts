@@ -26,10 +26,28 @@ interface NavItem {
         </h1>
       </div>
 
-      <!-- Current Role Badge -->
+      <!-- Current Role Badge with Switcher -->
       <div class="px-6 py-4 bg-blue-50 border-b border-gray-200">
-        <div class="text-xs text-gray-600 mb-1">Current Role</div>
-        <div class="text-sm font-semibold text-blue-700 capitalize">{{ authService.currentRole() }}</div>
+        <div class="text-xs text-gray-600 mb-2">Current Role</div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="text-sm font-semibold text-blue-700 capitalize">{{ authService.currentRole() }}</div>
+          <button
+            (click)="toggleRoleDropdown()"
+            class="text-xs px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+          >
+            Switch
+          </button>
+        </div>
+        <div *ngIf="showRoleDropdown" class="bg-white border border-gray-200 rounded-md shadow-lg p-2 mt-2">
+          <button
+            *ngFor="let role of availableRoles"
+            (click)="switchRole(role)"
+            [class.bg-blue-50]="authService.currentRole() === role"
+            class="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors text-gray-700 capitalize"
+          >
+            {{ role }}
+          </button>
+        </div>
       </div>
 
       <!-- Navigation Items -->
