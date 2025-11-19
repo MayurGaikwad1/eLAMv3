@@ -1,11 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { EntriesPipe } from '../pipes/entries.pipe';
 
 @Component({
   selector: 'app-summary-modal',
   standalone: true,
-  imports: [CommonModule, EntriesPipe],
+  imports: [CommonModule],
   template: `
     <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
       <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
