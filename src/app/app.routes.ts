@@ -1,3 +1,87 @@
 import { Routes } from '@angular/router';
+import { LoginComponent } from './pages/login.component';
+import { DashboardComponent } from './pages/dashboard.component';
+import { PlaceholderComponent } from './pages/placeholder.component';
+import { LayoutComponent } from './components/layout.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: 'login',
+    component: LoginComponent,
+  },
+  {
+    path: '',
+    component: LayoutComponent,
+    children: [
+      {
+        path: 'dashboard',
+        component: DashboardComponent,
+      },
+      {
+        path: 'request/create',
+        component: PlaceholderComponent,
+        data: { title: 'Create Access Request' },
+      },
+      {
+        path: 'request/:id',
+        component: PlaceholderComponent,
+        data: { title: 'Access Request Details' },
+      },
+      {
+        path: 'requests',
+        component: PlaceholderComponent,
+        data: { title: 'My Requests' },
+      },
+      {
+        path: 'approvals',
+        component: PlaceholderComponent,
+        data: { title: 'Approvals Queue' },
+      },
+      {
+        path: 'approvals/manager/:id',
+        component: PlaceholderComponent,
+        data: { title: 'Manager Approval' },
+      },
+      {
+        path: 'approvals/app-owner/:id',
+        component: PlaceholderComponent,
+        data: { title: 'App Owner Approval' },
+      },
+      {
+        path: 'notifications',
+        component: PlaceholderComponent,
+        data: { title: 'Notifications' },
+      },
+      {
+        path: 'admin/applications',
+        component: PlaceholderComponent,
+        data: { title: 'Application Registry' },
+      },
+      {
+        path: 'admin/rules',
+        component: PlaceholderComponent,
+        data: { title: 'Exception Rules' },
+      },
+      {
+        path: 'admin/audit',
+        component: PlaceholderComponent,
+        data: { title: 'Audit Logs' },
+      },
+      {
+        path: 'admin/reminders',
+        component: PlaceholderComponent,
+        data: { title: 'Reminder & Revocation Monitor' },
+      },
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full',
+      },
+    ],
+  },
+  {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full',
+  },
+];
