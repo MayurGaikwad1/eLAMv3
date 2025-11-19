@@ -86,10 +86,10 @@ import { EntriesPipe } from '../pipes/entries.pipe';
             </div>
 
             <div *ngIf="showSubtickets" class="mt-4 space-y-3">
-              <div *ngFor="let (index, app) of requestData.applications | entries" class="p-4 bg-blue-50 rounded-lg border border-blue-200">
-                <p class="font-semibold text-blue-900">Subticket {{ index + 1 }}</p>
-                <p class="text-sm text-blue-800 mt-2">Application: {{ app.app }}</p>
-                <p class="text-sm text-blue-800">Role: {{ app.role }}</p>
+              <div *ngFor="let entry of requestData.applications | entries; let idx = index" class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <p class="font-semibold text-blue-900">Subticket {{ idx + 1 }}</p>
+                <p class="text-sm text-blue-800 mt-2">Application: {{ entry[1].app }}</p>
+                <p class="text-sm text-blue-800">Role: {{ entry[1].role }}</p>
                 <div class="mt-3 space-y-2">
                   <p class="text-xs text-blue-700">
                     <span class="font-semibold">Status:</span> Will be created in "Pending Manager Approval" state
@@ -115,13 +115,13 @@ import { EntriesPipe } from '../pipes/entries.pipe';
         <!-- Footer -->
         <div class="px-6 py-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between sticky bottom-0">
           <button
-            (click)="onCancel()"
+            (click)="cancelRequest()"
             class="px-6 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors font-semibold"
           >
             Cancel
           </button>
           <button
-            (click)="onConfirm()"
+            (click)="confirmRequest()"
             class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"
           >
             Submit Request
@@ -140,6 +140,14 @@ export class SummaryModalComponent {
 
   toggleSubtickets(): void {
     this.showSubtickets = !this.showSubtickets;
+  }
+
+  confirmRequest(): void {
+    this.onConfirm.emit();
+  }
+
+  cancelRequest(): void {
+    this.onCancel.emit();
   }
 
   getSensitivityBadgeClass(sensitivity: string): string {
