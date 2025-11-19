@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { EntriesPipe } from '../pipes/entries.pipe';
 
 @Component({
   selector: 'app-summary-modal',
