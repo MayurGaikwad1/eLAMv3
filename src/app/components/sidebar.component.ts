@@ -82,6 +82,14 @@ interface NavItem {
   `,
 })
 export class SidebarComponent {
+  showRoleDropdown = false;
+  availableRoles: ('requester' | 'manager' | 'app-owner' | 'admin')[] = [
+    'requester',
+    'manager',
+    'app-owner',
+    'admin',
+  ];
+
   navItems: NavItem[] = [
     {
       label: 'Dashboard',
