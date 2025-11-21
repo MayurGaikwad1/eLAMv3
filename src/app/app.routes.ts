@@ -33,7 +33,7 @@ export const routes: Routes = [
       },
       {
         path: 'requests',
-        component: PlaceholderComponent,
+        component: MyRequestsComponent,
         data: { title: 'My Requests' },
       },
       {
