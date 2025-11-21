@@ -479,12 +479,35 @@ export class MockDataService {
       if (subticket) {
         if (status === "approve") {
           subticket.managerAction = "approved";
-          if (!subticket.exceptionFlag) {
-            subticket.status = "Approved";
-            request.status = "Approved";
-          } else {
+
+          // Check if app owner approval is needed
+          const appData = this.applications.find((a) => a.id === subticket.appId);
+          const needsAppOwnerApproval = subticket.exceptionFlag || (appData && appData.sensitivity === "high");
+
+          if (needsAppOwnerApproval) {
             subticket.status = "Pending App Owner Approval";
             request.status = "Pending App Owner Approval";
+
+            // Create app owner approval task
+            const appOwnerTaskId = `TASK-${String(this.approvalTasks.length + 1).padStart(3, "0")}`;
+            const appOwnerTask: ApprovalTask = {
+              taskId: appOwnerTaskId,
+              requestId: task.requestId,
+              subticketId: task.subticketId,
+              taskType: "app_owner_approval",
+              requesterId: task.requesterId,
+              requesterName: task.requesterName,
+              appName: task.appName,
+              role: task.role,
+              reason: task.reason,
+              exceptionFlag: task.exceptionFlag,
+              submittedDate: new Date().toISOString(),
+              status: "pending",
+            };
+            this.approvalTasks.push(appOwnerTask);
+          } else {
+            subticket.status = "Approved";
+            request.status = "Approved";
           }
         } else if (status === "reject") {
           subticket.managerAction = "rejected";
