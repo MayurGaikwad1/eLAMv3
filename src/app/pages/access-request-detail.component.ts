@@ -341,7 +341,7 @@ export class AccessRequestDetailComponent implements OnInit {
   }
 
   private buildTimeline(): void {
-    if (!this.request) {
+    if (!this.request || !this.request.requestId) {
       return;
     }
 
