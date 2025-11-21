@@ -140,11 +140,19 @@ interface ExpandedState {
                   </p>
                 </div>
               </div>
-              <div>
+              <div class="mb-4">
                 <p class="text-xs font-semibold text-gray-600 uppercase">
                   Reason
                 </p>
                 <p class="text-sm text-gray-900 mt-1">{{ request.reason }}</p>
+              </div>
+              <div class="pt-4 border-t border-gray-300">
+                <a
+                  [routerLink]="'/request/' + request.requestId"
+                  class="inline-block text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+                >
+                  View Full Details & Take Action →
+                </a>
               </div>
             </div>
 
