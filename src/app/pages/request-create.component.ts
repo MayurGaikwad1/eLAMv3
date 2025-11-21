@@ -1,11 +1,18 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../services/auth.service';
-import { MockDataService } from '../services/mock-data.service';
-import { Application, ApplicationRole } from '../models/types';
-import { SummaryModalComponent } from '../components/summary-modal.component';
+import { Component, OnInit } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  FormArray,
+  Validators,
+} from "@angular/forms";
+import { Router, RouterLink } from "@angular/router";
+import { AuthService } from "../services/auth.service";
+import { MockDataService } from "../services/mock-data.service";
+import { Application, ApplicationRole } from "../models/types";
+import { SummaryModalComponent } from "../components/summary-modal.component";
 
 interface AppSelection {
   appId: string;
@@ -16,28 +23,47 @@ interface AppSelection {
 }
 
 @Component({
-  selector: 'app-request-create',
+  selector: "app-request-create",
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, SummaryModalComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterLink,
+    SummaryModalComponent,
+  ],
   template: `
     <div class="pt-20 pl-64 pb-8">
       <div class="max-w-4xl mx-auto px-6">
         <!-- Page Header -->
         <div class="mb-8">
-          <h1 class="text-3xl font-bold text-gray-900 mb-2">Create Access Request</h1>
-          <p class="text-gray-600">Submit a request for new application access. All requests require manager and application owner approval.</p>
+          <h1 class="text-3xl font-bold text-gray-900 mb-2">
+            Create Access Request
+          </h1>
+          <p class="text-gray-600">
+            Submit a request for new application access. All requests require
+            manager and application owner approval.
+          </p>
         </div>
 
         <!-- Form -->
-        <form [formGroup]="requestForm" (ngSubmit)="onSubmit()" class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+        <form
+          [formGroup]="requestForm"
+          (ngSubmit)="onSubmit()"
+          class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden"
+        >
           <!-- Section 1: Request Details -->
           <div class="p-6 border-b border-gray-200">
-            <h2 class="text-lg font-semibold text-gray-900 mb-6">Request Details</h2>
+            <h2 class="text-lg font-semibold text-gray-900 mb-6">
+              Request Details
+            </h2>
 
             <!-- Requester Field (Auto-populated) -->
             <div class="mb-6">
               <label class="form-label">Requester</label>
-              <div class="block w-full px-4 py-2 rounded-lg border border-gray-200 bg-gray-50 text-gray-900">
+              <div
+                class="block w-full px-4 py-2 rounded-lg border border-gray-200 bg-gray-50 text-gray-900"
+              >
                 {{ requesterName }} ({{ requesterEmail }})
               </div>
               <input type="hidden" formControlName="requesterId" />
@@ -45,7 +71,9 @@ interface AppSelection {
 
             <!-- Reason Field (Multiline) -->
             <div class="mb-6">
-              <label for="reason" class="form-label">Reason for Request *</label>
+              <label for="reason" class="form-label"
+                >Reason for Request *</label
+              >
               <textarea
                 id="reason"
                 formControlName="reason"
@@ -54,7 +82,10 @@ interface AppSelection {
                 class="form-input"
                 [class.border-red-500]="isFieldInvalid('reason')"
               ></textarea>
-              <div *ngIf="isFieldInvalid('reason')" class="mt-2 text-sm text-red-600">
+              <div
+                *ngIf="isFieldInvalid('reason')"
+                class="mt-2 text-sm text-red-600"
+              >
                 Reason is required
               </div>
             </div>
@@ -63,8 +94,12 @@ interface AppSelection {
             <div class="mb-6">
               <div class="flex items-center justify-between">
                 <div>
-                  <label for="exception" class="form-label mb-0">Exception Request</label>
-                  <p class="text-sm text-gray-600 mt-1">Requires additional approval from App Owners</p>
+                  <label for="exception" class="form-label mb-0"
+                    >Exception Request</label
+                  >
+                  <p class="text-sm text-gray-600 mt-1">
+                    Requires additional approval from App Owners
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -84,21 +119,27 @@ interface AppSelection {
 
             <!-- Requested Till Date Picker (Optional) -->
             <div class="mb-0">
-              <label for="requestedTill" class="form-label">Access Expiry Date (Optional)</label>
+              <label for="requestedTill" class="form-label"
+                >Access Expiry Date (Optional)</label
+              >
               <input
                 type="date"
                 id="requestedTill"
                 formControlName="requestedTill"
                 class="form-input"
               />
-              <p class="text-sm text-gray-600 mt-2">Default is 90 days from request date</p>
+              <p class="text-sm text-gray-600 mt-2">
+                Default is 90 days from request date
+              </p>
             </div>
           </div>
 
           <!-- Section 2: Add Applications -->
           <div class="p-6 border-b border-gray-200">
             <div class="flex items-center justify-between mb-6">
-              <h2 class="text-lg font-semibold text-gray-900">Add Applications *</h2>
+              <h2 class="text-lg font-semibold text-gray-900">
+                Add Applications *
+              </h2>
               <button
                 type="button"
                 (click)="addApplication()"
@@ -110,7 +151,10 @@ interface AppSelection {
 
             <!-- Applications List -->
             <div formArrayName="applications" class="space-y-4">
-              <div *ngIf="applicationsArray.length === 0" class="text-center py-8 bg-gray-50 rounded-lg border border-dashed border-gray-300">
+              <div
+                *ngIf="applicationsArray.length === 0"
+                class="text-center py-8 bg-gray-50 rounded-lg border border-dashed border-gray-300"
+              >
                 <p class="text-gray-600 mb-4">No applications added yet</p>
                 <button
                   type="button"
@@ -121,17 +165,33 @@ interface AppSelection {
                 </button>
               </div>
 
-              <div *ngFor="let app of applicationsArray.controls; let i = index" [formGroup]="getApplicationFormGroup(i)" class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div
+                *ngFor="let app of applicationsArray.controls; let i = index"
+                [formGroup]="getApplicationFormGroup(i)"
+                class="p-4 bg-gray-50 rounded-lg border border-gray-200"
+              >
                 <div class="flex items-start justify-between mb-4">
-                  <h3 class="font-semibold text-gray-900">Application {{ i + 1 }}</h3>
+                  <h3 class="font-semibold text-gray-900">
+                    Application {{ i + 1 }}
+                  </h3>
                   <button
                     type="button"
                     (click)="removeApplication(i)"
                     class="text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg p-2 transition-colors"
                     title="Remove Application"
                   >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -144,14 +204,22 @@ interface AppSelection {
                       formControlName="appId"
                       (change)="onApplicationChange(i)"
                       class="form-select"
-                      [class.border-red-500]="isApplicationFieldInvalid(i, 'appId')"
+                      [class.border-red-500]="
+                        isApplicationFieldInvalid(i, 'appId')
+                      "
                     >
                       <option value="" disabled>Select an application</option>
-                      <option *ngFor="let app of availableApplications" [value]="app.id">
+                      <option
+                        *ngFor="let app of availableApplications"
+                        [value]="app.id"
+                      >
                         {{ app.name }}
                       </option>
                     </select>
-                    <div *ngIf="isApplicationFieldInvalid(i, 'appId')" class="mt-2 text-sm text-red-600">
+                    <div
+                      *ngIf="isApplicationFieldInvalid(i, 'appId')"
+                      class="mt-2 text-sm text-red-600"
+                    >
                       Application is required
                     </div>
                   </div>
@@ -163,38 +231,58 @@ interface AppSelection {
                       formControlName="roleId"
                       class="form-select"
                       [disabled]="!app.get('appId')?.value"
-                      [class.border-red-500]="isApplicationFieldInvalid(i, 'roleId')"
+                      [class.border-red-500]="
+                        isApplicationFieldInvalid(i, 'roleId')
+                      "
                     >
                       <option value="" disabled>Select a role</option>
-                      <option *ngFor="let role of getAvailableRolesForApp(i)" [value]="role.id">
+                      <option
+                        *ngFor="let role of getAvailableRolesForApp(i)"
+                        [value]="role.id"
+                      >
                         {{ role.name }}
                       </option>
                     </select>
-                    <div *ngIf="isApplicationFieldInvalid(i, 'roleId')" class="mt-2 text-sm text-red-600">
+                    <div
+                      *ngIf="isApplicationFieldInvalid(i, 'roleId')"
+                      class="mt-2 text-sm text-red-600"
+                    >
                       Role is required
                     </div>
                   </div>
                 </div>
 
                 <!-- Role Description -->
-                <div *ngIf="app.get('roleId')?.value" class="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                <div
+                  *ngIf="app.get('roleId')?.value"
+                  class="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200"
+                >
                   <p class="text-sm text-blue-800">
-                    <span class="font-semibold">{{ getRoleDescription(i) }}</span>
+                    <span class="font-semibold">{{
+                      getRoleDescription(i)
+                    }}</span>
                   </p>
                 </div>
               </div>
             </div>
 
             <!-- Validation Error -->
-            <div *ngIf="isFormSubmitted && applicationsArray.length === 0" class="mt-4 p-4 bg-red-50 rounded-lg border border-red-200">
+            <div
+              *ngIf="isFormSubmitted && applicationsArray.length === 0"
+              class="mt-4 p-4 bg-red-50 rounded-lg border border-red-200"
+            >
               <p class="text-sm text-red-700">
-                <span class="font-semibold">At least one application is required</span>
+                <span class="font-semibold"
+                  >At least one application is required</span
+                >
               </p>
             </div>
           </div>
 
           <!-- Form Actions -->
-          <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
+          <div
+            class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex items-center justify-between"
+          >
             <a
               routerLink="/dashboard"
               class="px-6 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors font-semibold"
@@ -229,11 +317,11 @@ export class RequestCreateComponent implements OnInit {
   isFormSubmitted = false;
   private applicationRolesMap = new Map<string, ApplicationRole[]>();
 
-  requesterName = '';
-  requesterEmail = '';
+  requesterName = "";
+  requesterEmail = "";
 
   get applicationsArray(): FormArray {
-    return this.requestForm.get('applications') as FormArray;
+    return this.requestForm.get("applications") as FormArray;
   }
 
   getApplicationFormGroup(index: number): FormGroup {
@@ -254,10 +342,10 @@ export class RequestCreateComponent implements OnInit {
 
   private initializeForm(): void {
     this.requestForm = this.fb.group({
-      requesterId: [this.authService.currentUser()?.id || ''],
-      reason: ['', Validators.required],
+      requesterId: [this.authService.currentUser()?.id || ""],
+      reason: ["", Validators.required],
       exception: [false],
-      requestedTill: [''],
+      requestedTill: [""],
       applications: this.fb.array([], Validators.required),
     });
   }
@@ -278,8 +366,8 @@ export class RequestCreateComponent implements OnInit {
 
   addApplication(): void {
     const appGroup = this.fb.group({
-      appId: ['', Validators.required],
-      roleId: ['', Validators.required],
+      appId: ["", Validators.required],
+      roleId: ["", Validators.required],
     });
 
     this.applicationsArray.push(appGroup);
@@ -290,17 +378,17 @@ export class RequestCreateComponent implements OnInit {
   }
 
   onApplicationChange(index: number): void {
-    const appControl = this.applicationsArray.at(index).get('appId');
-    const roleControl = this.applicationsArray.at(index).get('roleId');
+    const appControl = this.applicationsArray.at(index).get("appId");
+    const roleControl = this.applicationsArray.at(index).get("roleId");
 
     if (appControl && roleControl) {
-      roleControl.reset('');
+      roleControl.reset("");
       roleControl.updateValueAndValidity();
     }
   }
 
   getAvailableRolesForApp(index: number): ApplicationRole[] {
-    const appId = this.applicationsArray.at(index).get('appId')?.value;
+    const appId = this.applicationsArray.at(index).get("appId")?.value;
     if (!appId) {
       return [];
     }
@@ -308,20 +396,20 @@ export class RequestCreateComponent implements OnInit {
   }
 
   getRoleDescription(index: number): string {
-    const appId = this.applicationsArray.at(index).get('appId')?.value;
-    const roleId = this.applicationsArray.at(index).get('roleId')?.value;
+    const appId = this.applicationsArray.at(index).get("appId")?.value;
+    const roleId = this.applicationsArray.at(index).get("roleId")?.value;
 
     if (!appId || !roleId) {
-      return '';
+      return "";
     }
 
     const roles = this.applicationRolesMap.get(appId) || [];
     const role = roles.find((r) => r.id === roleId);
-    return role?.description || '';
+    return role?.description || "";
   }
 
   toggleException(): void {
-    const exceptionControl = this.requestForm.get('exception');
+    const exceptionControl = this.requestForm.get("exception");
     if (exceptionControl) {
       exceptionControl.setValue(!exceptionControl.value);
     }
@@ -354,13 +442,17 @@ export class RequestCreateComponent implements OnInit {
   getRequestSummary(): any {
     const formValue = this.requestForm.value;
     const appsList = formValue.applications.map((app: any) => {
-      const appData = this.availableApplications.find((a) => a.id === app.appId);
-      const roleData = this.applicationRolesMap.get(app.appId)?.find((r) => r.id === app.roleId);
+      const appData = this.availableApplications.find(
+        (a) => a.id === app.appId,
+      );
+      const roleData = this.applicationRolesMap
+        .get(app.appId)
+        ?.find((r) => r.id === app.roleId);
 
       return {
         app: appData?.name || app.appId,
         role: roleData?.name || app.roleId,
-        sensitivity: appData?.sensitivity || 'unknown',
+        sensitivity: appData?.sensitivity || "unknown",
       };
     });
 
@@ -378,7 +470,7 @@ export class RequestCreateComponent implements OnInit {
   private getDefaultExpiryDate(): string {
     const date = new Date();
     date.setDate(date.getDate() + 90);
-    return date.toISOString().split('T')[0];
+    return date.toISOString().split("T")[0];
   }
 
   submitRequest(): void {
@@ -399,6 +491,6 @@ export class RequestCreateComponent implements OnInit {
     this.isFormSubmitted = false;
 
     // Navigate back to dashboard
-    this.router.navigate(['/dashboard']);
+    this.router.navigate(["/dashboard"]);
   }
 }

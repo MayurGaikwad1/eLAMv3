@@ -1,91 +1,91 @@
-import { Routes } from '@angular/router';
-import { LoginComponent } from './pages/login.component';
-import { DashboardComponent } from './pages/dashboard.component';
-import { RequestCreateComponent } from './pages/request-create.component';
-import { MyRequestsComponent } from './pages/my-requests.component';
-import { PlaceholderComponent } from './pages/placeholder.component';
-import { LayoutComponent } from './components/layout.component';
-import { authGuard, loginGuard } from './guards/auth.guard';
+import { Routes } from "@angular/router";
+import { LoginComponent } from "./pages/login.component";
+import { DashboardComponent } from "./pages/dashboard.component";
+import { RequestCreateComponent } from "./pages/request-create.component";
+import { MyRequestsComponent } from "./pages/my-requests.component";
+import { PlaceholderComponent } from "./pages/placeholder.component";
+import { LayoutComponent } from "./components/layout.component";
+import { authGuard, loginGuard } from "./guards/auth.guard";
 
 export const routes: Routes = [
   {
-    path: 'login',
+    path: "login",
     component: LoginComponent,
     canActivate: [loginGuard],
   },
   {
-    path: '',
+    path: "",
     component: LayoutComponent,
     canActivate: [authGuard],
     children: [
       {
-        path: 'dashboard',
+        path: "dashboard",
         component: DashboardComponent,
       },
       {
-        path: 'request/create',
+        path: "request/create",
         component: RequestCreateComponent,
       },
       {
-        path: 'request/:id',
+        path: "request/:id",
         component: PlaceholderComponent,
-        data: { title: 'Access Request Details' },
+        data: { title: "Access Request Details" },
       },
       {
-        path: 'requests',
+        path: "requests",
         component: MyRequestsComponent,
-        data: { title: 'My Requests' },
+        data: { title: "My Requests" },
       },
       {
-        path: 'approvals',
+        path: "approvals",
         component: PlaceholderComponent,
-        data: { title: 'Approvals Queue' },
+        data: { title: "Approvals Queue" },
       },
       {
-        path: 'approvals/manager/:id',
+        path: "approvals/manager/:id",
         component: PlaceholderComponent,
-        data: { title: 'Manager Approval' },
+        data: { title: "Manager Approval" },
       },
       {
-        path: 'approvals/app-owner/:id',
+        path: "approvals/app-owner/:id",
         component: PlaceholderComponent,
-        data: { title: 'App Owner Approval' },
+        data: { title: "App Owner Approval" },
       },
       {
-        path: 'notifications',
+        path: "notifications",
         component: PlaceholderComponent,
-        data: { title: 'Notifications' },
+        data: { title: "Notifications" },
       },
       {
-        path: 'admin/applications',
+        path: "admin/applications",
         component: PlaceholderComponent,
-        data: { title: 'Application Registry' },
+        data: { title: "Application Registry" },
       },
       {
-        path: 'admin/rules',
+        path: "admin/rules",
         component: PlaceholderComponent,
-        data: { title: 'Exception Rules' },
+        data: { title: "Exception Rules" },
       },
       {
-        path: 'admin/audit',
+        path: "admin/audit",
         component: PlaceholderComponent,
-        data: { title: 'Audit Logs' },
+        data: { title: "Audit Logs" },
       },
       {
-        path: 'admin/reminders',
+        path: "admin/reminders",
         component: PlaceholderComponent,
-        data: { title: 'Reminder & Revocation Monitor' },
+        data: { title: "Reminder & Revocation Monitor" },
       },
       {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full',
+        path: "",
+        redirectTo: "dashboard",
+        pathMatch: "full",
       },
     ],
   },
   {
-    path: '',
-    redirectTo: 'login',
-    pathMatch: 'full',
+    path: "",
+    redirectTo: "login",
+    pathMatch: "full",
   },
 ];
