@@ -1,4 +1,4 @@
-export type UserRole = 'requester' | 'manager' | 'app-owner' | 'admin';
+export type UserRole = "requester" | "manager" | "app-owner" | "admin";
 
 export interface User {
   id: string;
@@ -16,7 +16,7 @@ export interface Application {
   appOwnerId: string;
   appOwnerName: string;
   roles: ApplicationRole[];
-  sensitivity: 'low' | 'medium' | 'high';
+  sensitivity: "low" | "medium" | "high";
 }
 
 export interface ApplicationRole {
@@ -32,8 +32,8 @@ export interface SubTicket {
   appName: string;
   role: string;
   status: SubTicketStatus;
-  managerAction?: 'approved' | 'rejected' | 'pending';
-  appOwnerAction?: 'approved' | 'rejected' | 'pending';
+  managerAction?: "approved" | "rejected" | "pending";
+  appOwnerAction?: "approved" | "rejected" | "pending";
   managerComments?: string;
   appOwnerComments?: string;
   requesterId: string;
@@ -44,14 +44,14 @@ export interface SubTicket {
 }
 
 export type SubTicketStatus =
-  | 'Draft'
-  | 'Submitted'
-  | 'Pending Manager Approval'
-  | 'Pending App Owner Approval'
-  | 'Approved'
-  | 'Rejected'
-  | 'Pushback / Need More Info'
-  | 'Revoked';
+  | "Draft"
+  | "Submitted"
+  | "Pending Manager Approval"
+  | "Pending App Owner Approval"
+  | "Approved"
+  | "Rejected"
+  | "Pushback / Need More Info"
+  | "Revoked";
 
 export interface AccessRequest {
   requestId: string;
@@ -72,12 +72,18 @@ export interface AccessRequest {
 
 export interface Notification {
   id: string;
-  type: 'approval' | 'rejection' | 'pushback' | 'reminder' | 'expiration' | 'revocation';
+  type:
+    | "approval"
+    | "rejection"
+    | "pushback"
+    | "reminder"
+    | "expiration"
+    | "revocation";
   title: string;
   message: string;
   requestId?: string;
   subticketId?: string;
-  status: 'pending' | 'action_required' | 'completed';
+  status: "pending" | "action_required" | "completed";
   createdAt: string;
   read: boolean;
 }
@@ -86,7 +92,7 @@ export interface ApprovalTask {
   taskId: string;
   requestId: string;
   subticketId: string;
-  taskType: 'manager_approval' | 'app_owner_approval';
+  taskType: "manager_approval" | "app_owner_approval";
   requesterId: string;
   requesterName: string;
   appName: string;
@@ -94,7 +100,7 @@ export interface ApprovalTask {
   reason: string;
   exceptionFlag: boolean;
   submittedDate: string;
-  status: 'pending' | 'approved' | 'rejected' | 'pushback';
+  status: "pending" | "approved" | "rejected" | "pushback";
 }
 
 export interface ExceptionRule {
@@ -103,7 +109,7 @@ export interface ExceptionRule {
   field: string;
   operator: string;
   value: string;
-  action: 'route_to_app_owner' | 'require_additional_approval';
+  action: "route_to_app_owner" | "require_additional_approval";
   createdAt: string;
   lastModified: string;
 }
@@ -113,7 +119,7 @@ export interface AuditLog {
   timestamp: string;
   actor: string;
   action: string;
-  resourceType: 'request' | 'subticket';
+  resourceType: "request" | "subticket";
   resourceId: string;
   oldValue?: string;
   newValue: string;
