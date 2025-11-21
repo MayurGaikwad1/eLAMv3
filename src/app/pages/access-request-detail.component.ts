@@ -310,7 +310,7 @@ interface TimelineEvent {
   `,
 })
 export class AccessRequestDetailComponent implements OnInit {
-  request: AccessRequest | null = null;
+  request: AccessRequest | undefined = undefined;
   timeline: TimelineEvent[] = [];
   additionalComments = '';
   isSubmitting = false;
