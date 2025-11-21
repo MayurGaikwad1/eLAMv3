@@ -382,9 +382,23 @@ export class RequestCreateComponent implements OnInit {
   }
 
   submitRequest(): void {
-    console.log('Request submitted:', this.requestForm.value);
+    const formValue = this.requestForm.value;
+
+    // Create the access request using the service
+    this.mockDataService.createAccessRequest({
+      requesterId: formValue.requesterId,
+      reason: formValue.reason,
+      exception: formValue.exception,
+      requestedTill: formValue.requestedTill,
+      applications: formValue.applications,
+    });
+
+    // Close modal and reset form
     this.showSummaryModal = false;
     this.requestForm.reset();
     this.isFormSubmitted = false;
+
+    // Navigate back to dashboard
+    this.router.navigate(['/dashboard']);
   }
 }
