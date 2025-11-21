@@ -479,6 +479,7 @@ export class MockDataService {
           subticket.status = 'Rejected';
           request.status = 'Rejected';
         } else if (status === 'pushback') {
+          subticket.managerComments = comments;
           subticket.status = 'Pushback / Need More Info';
           request.status = 'Pushback / Need More Info';
         }
@@ -502,6 +503,89 @@ export class MockDataService {
             ? 'Rejected'
             : 'Pushback / Need More Info',
       comments: comments || undefined,
+    });
+  }
+
+  resubmitRequest(requestId: string, additionalComments: string): void {
+    const request = this.getRequestById(requestId);
+    if (!request) {
+      return;
+    }
+
+    // Update all subtickets back to pending manager approval
+    for (const subticket of request.applications) {
+      if (subticket.status === 'Pushback / Need More Info' || subticket.status === 'Rejected') {
+        subticket.status = 'Pending Manager Approval';
+        subticket.managerAction = undefined;
+        subticket.appOwnerAction = undefined;
+        subticket.updatedAt = new Date().toISOString();
+
+        // Create a new manager approval task
+        const managerTask: ApprovalTask = {
+          taskId: `TASK-${String(this.approvalTasks.length + 1).padStart(3, '0')}`,
+          requestId,
+          subticketId: subticket.subticketId,
+          taskType: 'manager_approval',
+          requesterId: request.requesterId,
+          requesterName: request.requesterName,
+          appName: subticket.appName,
+          role: subticket.role,
+          reason: request.reason,
+          exceptionFlag: request.exception,
+          submittedDate: new Date().toISOString(),
+          status: 'pending',
+        };
+        this.approvalTasks.push(managerTask);
+      }
+    }
+
+    request.status = 'Pending Manager Approval';
+    request.hasUnreadNotifications = true;
+
+    // Create audit log entry
+    this.auditLogs.push({
+      logId: `LOG-${String(this.auditLogs.length + 1).padStart(3, '0')}`,
+      timestamp: new Date().toISOString(),
+      actor: request.requesterId,
+      action: 'REQUEST_RESUBMITTED',
+      resourceType: 'request',
+      resourceId: requestId,
+      oldValue: 'Pushback / Need More Info',
+      newValue: 'Pending Manager Approval',
+      comments: additionalComments || undefined,
+    });
+  }
+
+  cancelRequest(requestId: string, cancellationReason: string): void {
+    const request = this.getRequestById(requestId);
+    if (!request) {
+      return;
+    }
+
+    // Update all subtickets to revoked
+    for (const subticket of request.applications) {
+      subticket.status = 'Revoked';
+      subticket.updatedAt = new Date().toISOString();
+
+      // Remove any pending approval tasks for this subticket
+      const taskIndex = this.approvalTasks.findIndex((t) => t.subticketId === subticket.subticketId && t.status === 'pending');
+      if (taskIndex !== -1) {
+        this.approvalTasks.splice(taskIndex, 1);
+      }
+    }
+
+    request.status = 'Revoked';
+
+    // Create audit log entry
+    this.auditLogs.push({
+      logId: `LOG-${String(this.auditLogs.length + 1).padStart(3, '0')}`,
+      timestamp: new Date().toISOString(),
+      actor: request.requesterId,
+      action: 'REQUEST_CANCELLED',
+      resourceType: 'request',
+      resourceId: requestId,
+      newValue: 'Revoked',
+      comments: cancellationReason || undefined,
     });
   }
 
