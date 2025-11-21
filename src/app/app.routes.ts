@@ -40,12 +40,12 @@ export const routes: Routes = [
       },
       {
         path: "approvals",
-        component: PlaceholderComponent,
+        component: ManagerApprovalsComponent,
         data: { title: "Approvals Queue" },
       },
       {
         path: "approvals/manager/:id",
-        component: PlaceholderComponent,
+        component: ManagerApprovalDetailComponent,
         data: { title: "Manager Approval" },
       },
       {
