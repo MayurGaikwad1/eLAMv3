@@ -122,9 +122,12 @@ export class ManagerApprovalsComponent implements OnInit {
   }
 
   private loadData(): void {
-    this.pendingTasks = this.mockDataService.getApprovalTasksForRole('manager');
-    this.awaitingActionCount = this.pendingTasks.filter((t) => t.status === 'pending').length;
-    this.recentlyUpdatedCount = this.pendingTasks.length - this.awaitingActionCount;
+    // Only show tasks with 'pending' status - after approve/reject/pushback, they should disappear
+    this.pendingTasks = this.mockDataService
+      .getApprovalTasksForRole('manager')
+      .filter((t) => t.status === 'pending');
+    this.awaitingActionCount = this.pendingTasks.length;
+    this.recentlyUpdatedCount = 0;
   }
 
   formatDate(dateString: string): string {
