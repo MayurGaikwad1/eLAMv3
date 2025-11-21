@@ -379,4 +379,112 @@ export class MockDataService {
     }
     return {};
   }
+
+  createAccessRequest(requestData: {
+    requesterId: string;
+    reason: string;
+    exception: boolean;
+    requestedTill?: string;
+    applications: Array<{ appId: string; roleId: string }>;
+  }): AccessRequest {
+    const requester = this.users[requestData.requesterId];
+    const requestId = `REQ-${String(this.requests.length + 1).padStart(3, '0')}`;
+
+    const expiryDate = requestData.requestedTill
+      ? new Date(requestData.requestedTill)
+      : new Date(Date.now() + 90 * 24 * 60 * 60 * 1000);
+
+    const today = new Date();
+    const daysRemaining = Math.ceil((expiryDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+
+    const subtickets: SubTicket[] = requestData.applications.map((app, index) => {
+      const appData = this.applications.find((a) => a.id === app.appId);
+      const roleData = appData?.roles.find((r) => r.id === app.roleId);
+
+      return {
+        subticketId: `ST-${String(this.requests.length * 10 + index + 1).padStart(3, '0')}`,
+        appId: app.appId,
+        appName: appData?.name || '',
+        role: roleData?.name || '',
+        status: 'Pending Manager Approval',
+        requesterId: requestData.requesterId,
+        requesterName: requester.name,
+        exceptionFlag: requestData.exception,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+    });
+
+    const accessRequest: AccessRequest = {
+      requestId,
+      requesterId: requestData.requesterId,
+      requesterName: requester.name,
+      requesterEmail: requester.email,
+      reason: requestData.reason,
+      exception: requestData.exception,
+      status: 'Pending Manager Approval',
+      applications: subtickets,
+      requestedOn: today.toISOString().split('T')[0],
+      expiresOn: expiryDate.toISOString().split('T')[0],
+      daysRemaining,
+      hasUnreadNotifications: true,
+    };
+
+    this.requests.push(accessRequest);
+
+    // Create manager approval tasks for all applications
+    for (const subticket of subtickets) {
+      const managerTaskId = `TASK-${String(this.approvalTasks.length + 1).padStart(3, '0')}`;
+      const managerTask: ApprovalTask = {
+        taskId: managerTaskId,
+        requestId,
+        subticketId: subticket.subticketId,
+        taskType: 'manager_approval',
+        requesterId: requestData.requesterId,
+        requesterName: requester.name,
+        appName: subticket.appName,
+        role: subticket.role,
+        reason: requestData.reason,
+        exceptionFlag: requestData.exception,
+        submittedDate: new Date().toISOString(),
+        status: 'pending',
+      };
+      this.approvalTasks.push(managerTask);
+
+      // Create app owner task if exception or high sensitivity
+      const appData = this.applications.find((a) => a.id === subticket.appId);
+      if (requestData.exception || appData?.sensitivity === 'high') {
+        const appOwnerTaskId = `TASK-${String(this.approvalTasks.length + 1).padStart(3, '0')}`;
+        const appOwnerTask: ApprovalTask = {
+          taskId: appOwnerTaskId,
+          requestId,
+          subticketId: subticket.subticketId,
+          taskType: 'app_owner_approval',
+          requesterId: requestData.requesterId,
+          requesterName: requester.name,
+          appName: subticket.appName,
+          role: subticket.role,
+          reason: requestData.reason,
+          exceptionFlag: requestData.exception,
+          submittedDate: new Date().toISOString(),
+          status: 'pending',
+        };
+        this.approvalTasks.push(appOwnerTask);
+      }
+    }
+
+    // Create audit log
+    this.auditLogs.push({
+      logId: `LOG-${String(this.auditLogs.length + 1).padStart(3, '0')}`,
+      timestamp: new Date().toISOString(),
+      actor: requestData.requesterId,
+      action: 'REQUEST_CREATED',
+      resourceType: 'request',
+      resourceId: requestId,
+      newValue: 'Pending Manager Approval',
+      comments: `Access request created by ${requester.name}`,
+    });
+
+    return accessRequest;
+  }
 }
