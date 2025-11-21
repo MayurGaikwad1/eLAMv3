@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './pages/login.component';
 import { DashboardComponent } from './pages/dashboard.component';
 import { RequestCreateComponent } from './pages/request-create.component';
+import { MyRequestsComponent } from './pages/my-requests.component';
 import { PlaceholderComponent } from './pages/placeholder.component';
 import { LayoutComponent } from './components/layout.component';
 import { authGuard, loginGuard } from './guards/auth.guard';
