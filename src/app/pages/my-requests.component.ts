@@ -63,7 +63,7 @@ interface ExpandedState {
             *ngFor="let request of requests"
             class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden"
           >
-            <!-- Request Header (Clickable to expand/collapse) -->
+            <!-- Request Header (Clickable to expand/collapse and view details) -->
             <div
               class="px-6 py-4 border-b border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors"
               (click)="toggleRequestExpand(request.requestId)"
