@@ -433,6 +433,78 @@ export class MockDataService {
     return {};
   }
 
+  getApprovalTaskById(taskId: string): ApprovalTask | undefined {
+    return this.approvalTasks.find((t) => t.taskId === taskId);
+  }
+
+  getApprovalTaskBySubticketId(subticketId: string): ApprovalTask | undefined {
+    return this.approvalTasks.find((t) => t.subticketId === subticketId);
+  }
+
+  updateApprovalTaskStatus(
+    taskId: string,
+    status: 'approve' | 'reject' | 'pushback',
+    comments?: string,
+  ): void {
+    const task = this.getApprovalTaskById(taskId);
+    if (!task) {
+      return;
+    }
+
+    // Update task status
+    if (status === 'approve') {
+      task.status = 'approved';
+    } else if (status === 'reject') {
+      task.status = 'rejected';
+    } else if (status === 'pushback') {
+      task.status = 'pushback';
+    }
+
+    // Update related request and subticket
+    const request = this.getRequestById(task.requestId);
+    if (request) {
+      const subticket = request.applications.find((a) => a.subticketId === task.subticketId);
+      if (subticket) {
+        if (status === 'approve') {
+          subticket.managerAction = 'approved';
+          if (!subticket.exceptionFlag) {
+            subticket.status = 'Approved';
+            request.status = 'Approved';
+          } else {
+            subticket.status = 'Pending App Owner Approval';
+            request.status = 'Pending App Owner Approval';
+          }
+        } else if (status === 'reject') {
+          subticket.managerAction = 'rejected';
+          subticket.status = 'Rejected';
+          request.status = 'Rejected';
+        } else if (status === 'pushback') {
+          subticket.status = 'Pushback / Need More Info';
+          request.status = 'Pushback / Need More Info';
+        }
+        subticket.updatedAt = new Date().toISOString();
+      }
+    }
+
+    // Create audit log entry
+    this.auditLogs.push({
+      logId: `LOG-${String(this.auditLogs.length + 1).padStart(3, '0')}`,
+      timestamp: new Date().toISOString(),
+      actor: 'EMP-002', // Sarah Johnson (manager)
+      action: status === 'approve' ? 'MANAGER_APPROVED' : status === 'reject' ? 'MANAGER_REJECTED' : 'MANAGER_PUSHBACK',
+      resourceType: 'subticket',
+      resourceId: task.subticketId,
+      oldValue: 'Pending Manager Approval',
+      newValue:
+        status === 'approve'
+          ? 'Approved'
+          : status === 'reject'
+            ? 'Rejected'
+            : 'Pushback / Need More Info',
+      comments: comments || undefined,
+    });
+  }
+
   createAccessRequest(requestData: {
     requesterId: string;
     reason: string;
