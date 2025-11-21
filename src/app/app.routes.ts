@@ -31,7 +31,7 @@ export const routes: Routes = [
       },
       {
         path: "request/:id",
-        component: PlaceholderComponent,
+        component: AccessRequestDetailComponent,
         data: { title: "Access Request Details" },
       },
       {
