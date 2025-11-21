@@ -481,8 +481,12 @@ export class MockDataService {
           subticket.managerAction = "approved";
 
           // Check if app owner approval is needed
-          const appData = this.applications.find((a) => a.id === subticket.appId);
-          const needsAppOwnerApproval = subticket.exceptionFlag || (appData && appData.sensitivity === "high");
+          const appData = this.applications.find(
+            (a) => a.id === subticket.appId,
+          );
+          const needsAppOwnerApproval =
+            subticket.exceptionFlag ||
+            (appData && appData.sensitivity === "high");
 
           if (needsAppOwnerApproval) {
             subticket.status = "Pending App Owner Approval";
