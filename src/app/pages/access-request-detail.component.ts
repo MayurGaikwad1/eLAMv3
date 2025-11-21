@@ -227,7 +227,7 @@ interface TimelineEvent {
                 <button
                   (click)="resubmitRequest()"
                   [disabled]="isSubmitting || !additionalComments.trim()"
-                  [class.opacity-50]="isSubmitting || !additionalComments.trim()
+                  [class.opacity-50]="isSubmitting || !additionalComments.trim()"
                   [class.cursor-not-allowed]="isSubmitting || !additionalComments.trim()"
                   class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:hover:bg-blue-600 transition-colors font-semibold text-sm"
                 >
