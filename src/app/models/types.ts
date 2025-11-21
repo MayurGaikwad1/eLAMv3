@@ -34,6 +34,8 @@ export interface SubTicket {
   status: SubTicketStatus;
   managerAction?: 'approved' | 'rejected' | 'pending';
   appOwnerAction?: 'approved' | 'rejected' | 'pending';
+  managerComments?: string;
+  appOwnerComments?: string;
   requesterId: string;
   requesterName: string;
   exceptionFlag: boolean;
