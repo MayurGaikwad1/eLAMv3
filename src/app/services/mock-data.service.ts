@@ -397,6 +397,14 @@ export class MockDataService {
     return this.auditLogs;
   }
 
+  getAuditLogsForRequest(requestId: string): AuditLog[] {
+    return this.auditLogs.filter((log) => log.resourceId === requestId || log.resourceId.startsWith(`ST-`));
+  }
+
+  getAuditLogsForSubticket(subticketId: string): AuditLog[] {
+    return this.auditLogs.filter((log) => log.resourceId === subticketId);
+  }
+
   getRoleBasedStats(role: UserRole) {
     if (role === "requester") {
       const requests = this.getRequestsForRequester(
