@@ -8,6 +8,7 @@ import {
   ExceptionRule,
   AuditLog,
   UserRole,
+  SubTicket,
 } from '../models/types';
 
 @Injectable({
